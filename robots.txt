@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.drjuanmaldonado.cl/sitemap.xml
