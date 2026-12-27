@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action https://script.google.com https://script.googleusercontent.com">
 <title>Verificación documental | Dr. Juan Maldonado</title>
 <link rel="canonical" href="https://www.drjuanmaldonado.cl/verificar/">
 <style>
@@ -41,10 +41,13 @@ footer{background:var(--portal);padding:26px 6%;color:white;font-size:13px}foote
 <p id="instruccion">La página de verificación está disponible, pero la conexión con el registro privado aún no está habilitada. Por ahora no es posible confirmar documentos desde esta sección.</p>
 <label for="codigo">Código de verificación</label>
 <input id="codigo" type="text" placeholder="Código de verificación del QR" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="ayuda" disabled>
+<label for="pdf-local">PDF original (opcional)</label>
+<input id="pdf-local" type="file" accept="application/pdf,.pdf" aria-describedby="pdf-ayuda" disabled>
+<p class="note" id="pdf-ayuda">El archivo permanece en su dispositivo; se calcula localmente su huella SHA-256. No se carga el PDF al portal.</p>
 <button type="button" id="verificar" disabled>Verificar documento</button>
 <p class="note" id="ayuda">No ingrese su RUT, nombre, medicamentos ni datos clínicos. No se reciben ni almacenan datos en esta página.</p>
 <p class="note" id="mensaje" role="alert" hidden></p>
-<div class="privacy"><h2>Privacidad y alcance</h2><p class="note">La verificación local no sustituye una firma electrónica avanzada, una validación del MINSAL ni los requisitos aplicables a la dispensación de medicamentos. Los PDF se mantienen en un archivo privado. Esta página no acredita por sí sola la validez de una receta ni de una orden de examen.</p><a class="btn" href="/#contacto">Contactar a la consulta</a></div>
+<div class="privacy"><h2>Privacidad y alcance</h2><p class="note">La verificación local no sustituye una firma electrónica avanzada, una validación del MINSAL ni los requisitos aplicables a la dispensación de medicamentos. Los PDF se mantienen en un archivo privado. El QR identifica un registro; puede copiarse a otro papel. Para cotejar el PDF recibido, seleccione el archivo digital original. Esta página no acredita por sí sola la validez de una receta ni de una orden de examen.</p><a class="btn" href="/#contacto">Contactar a la consulta</a></div>
 </section>
 </main>
 <footer>Dr. Juan Maldonado Orellana · Rancagua, Chile<br><a href="/">www.drjuanmaldonado.cl</a></footer>
