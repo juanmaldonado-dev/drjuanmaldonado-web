@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Verificación documental | Dr. Juan Maldonado</title>
+<link rel="canonical" href="https://www.drjuanmaldonado.cl/verificar/">
+<style>
+:root{--navy:#141a35;--gold:#9e7d46;--portal:#102f40;--ink:#243d49;--cream:#f8f5ee}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+header{background:var(--portal);color:white;padding:22px 6%;border-bottom:3px solid #b99a62;display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.brand{font:24px Georgia,serif;letter-spacing:2px;color:#e4c58b;text-decoration:none}.brand small{display:block;color:white;font:11px system-ui,sans-serif;letter-spacing:2px}
+header a{color:white;text-decoration:none;font-size:14px}
+main{max-width:740px;padding:48px 20px 64px;margin:auto}.eyebrow{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:2px;color:#816330}
+h1{font:clamp(32px,6vw,46px)/1.15 Georgia,serif;color:var(--navy);margin:12px 0 18px}
+.panel{background:white;border:1px solid #e4ddd0;border-radius:12px;padding:clamp(22px,5vw,38px);box-shadow:0 10px 28px #102f400b;margin-top:24px}
+.panel h2{font-size:19px;color:var(--navy);margin:0 0 10px}.status{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;color:#765722;margin-bottom:14px}.dot{width:10px;height:10px;background:#a37a40;border-radius:50%;flex:none}
+label{display:block;font-weight:650;margin-top:20px;color:var(--navy)}
+input{width:100%;padding:13px;border:1px solid #b7b9c0;border-radius:6px;font:inherit;margin-top:8px;background:#fff}
+input:disabled{background:#f4f4f5;color:#777}
+button{width:100%;padding:14px;border:0;border-radius:6px;background:var(--navy);color:white;font:600 16px system-ui;margin-top:14px}
+button:disabled{background:#e5e5e8;color:#62666e;cursor:not-allowed}
+.note{font-size:14px;color:#53616a}.privacy{border-top:1px solid #e4ddd0;margin-top:24px;padding-top:17px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #9e7d46;outline-offset:4px}
+footer{background:var(--portal);padding:26px 6%;color:white;font-size:13px}footer a{color:#e4c58b}p{margin:0 0 14px}.btn{display:inline-block;color:var(--navy);font-weight:650;text-decoration:underline;text-underline-offset:4px}
+</style>
+<script src="/verificar/verificador.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/">DR. MALDONADO<small>DERMATOLOGÍA Y TRICOLOGÍA</small></a><a href="/">Volver al portal</a></header>
+<main>
+<div class="eyebrow">DermaIndicaciones AI · Verificación local</div>
+<h1>Verificación documental</h1>
+<p>Consulta de procedencia y estado de recetas médicas y órdenes de examen emitidas por la consulta.</p>
+<section class="panel" aria-labelledby="titulo-consulta">
+<div class="status" id="estado" role="status"><span class="dot" aria-hidden="true"></span>Servicio en preparación</div>
+<h2 id="titulo-consulta">Consultar documento</h2>
+<p id="instruccion">La página de verificación está disponible, pero la conexión con el registro privado aún no está habilitada. Por ahora no es posible confirmar documentos desde esta sección.</p>
+<label for="codigo">Código de verificación</label>
+<input id="codigo" type="text" placeholder="Código de verificación del QR" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="ayuda" disabled>
+<button type="button" id="verificar" disabled>Verificar documento</button>
+<p class="note" id="ayuda">No ingrese su RUT, nombre, medicamentos ni datos clínicos. No se reciben ni almacenan datos en esta página.</p>
+<p class="note" id="mensaje" role="alert" hidden></p>
+<div class="privacy"><h2>Privacidad y alcance</h2><p class="note">La verificación local no sustituye una firma electrónica avanzada, una validación del MINSAL ni los requisitos aplicables a la dispensación de medicamentos. Los PDF se mantienen en un archivo privado. Esta página no acredita por sí sola la validez de una receta ni de una orden de examen.</p><a class="btn" href="/#contacto">Contactar a la consulta</a></div>
+</section>
+</main>
+<footer>Dr. Juan Maldonado Orellana · Rancagua, Chile<br><a href="/">www.drjuanmaldonado.cl</a></footer>
+</body>
+</html>
