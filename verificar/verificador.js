@@ -9,7 +9,7 @@
 (() => {
   'use strict';
   const MODE = 'PRODUCCION';
-  const SERVICE_URL = 'https://script.google.com/macros/s/AKfycbyGUUtD3jbEIZpiSEab0uMboEchyIQNg6bfXcMQ9PN1ZcDWaChaHWcA7KlP8RY5GPg5EQ/exec';
+  const SERVICE_URL = 'https://script.google.com/macros/s/AKfycbxFNB58DClbAgJxb_yq0v60qhPwb4PZmhhQ2bA5F6VdRIiNf4C4qQurNK-v0vsJvF-LHg/exec';
   const code = document.getElementById('codigo');
   const file = document.getElementById('pdf-local');
   const button = document.getElementById('verificar');
