@@ -8,7 +8,7 @@
  */
 (() => {
   'use strict';
-  const MODE = 'SIMULACION';
+  const MODE = 'PRODUCCION';
   const SERVICE_URL = 'https://script.google.com/macros/s/AKfycbyGUUtD3jbEIZpiSEab0uMboEchyIQNg6bfXcMQ9PN1ZcDWaChaHWcA7KlP8RY5GPg5EQ/exec';
   const code = document.getElementById('codigo');
   const file = document.getElementById('pdf-local');
@@ -23,7 +23,7 @@
         !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint.pathname) ||
         endpoint.search || endpoint.hash || endpoint.username || endpoint.password) return;
   } catch (_) { return; }
-  document.getElementById('estado').textContent = MODE === 'SIMULACION' ? 'SIMULACIÓN · SIN VALIDEZ CLÍNICA' : 'Verificación local de registro';
+  document.getElementById('estado').textContent = MODE === 'SIMULACION' ? 'SIMULACIÓN · SIN VALIDEZ CLÍNICA' : 'Verificación documental de registro';
   document.getElementById('instruccion').textContent = MODE === 'SIMULACION' ? 'Prueba técnica: utilice exclusivamente el código y PDF ficticios de simulación. No consulte documentos clínicos reales.' : 'Escanee el QR o introduzca el código de verificación. Si dispone del PDF original, puede comprobar también su coincidencia con el respaldo.';
   document.getElementById('ayuda').textContent = MODE === 'SIMULACION' ? 'No introduzca datos de pacientes ni seleccione PDF clínicos. Solo se remite el código ficticio y, opcionalmente, la huella SHA-256 del PDF ficticio al servicio de pruebas.' : 'No ingrese RUT, nombres ni datos clínicos. Solo se remite el código y, si selecciona un PDF, su huella SHA-256 al servicio autorizado de Google.';
   code.disabled = false;
