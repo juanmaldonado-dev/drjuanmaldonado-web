@@ -8,8 +8,8 @@
  */
 (() => {
   'use strict';
-  const MODE = 'PENDIENTE';
-  const SERVICE_URL = '';
+  const MODE = 'SIMULACION';
+  const SERVICE_URL = 'https://script.google.com/macros/s/AKfycbyGUUtD3jbEIZpiSEab0uMboEchyIQNg6bfXcMQ9PN1ZcDWaChaHWcA7KlP8RY5GPg5EQ/exec';
   const code = document.getElementById('codigo');
   const file = document.getElementById('pdf-local');
   const button = document.getElementById('verificar');
@@ -24,8 +24,8 @@
         endpoint.search || endpoint.hash || endpoint.username || endpoint.password) return;
   } catch (_) { return; }
   document.getElementById('estado').textContent = MODE === 'SIMULACION' ? 'SIMULACIÓN · SIN VALIDEZ CLÍNICA' : 'Verificación local de registro';
-  document.getElementById('instruccion').textContent = 'Escanee el QR o introduzca el código de verificación. Si dispone del PDF original, puede comprobar también su coincidencia con el respaldo.';
-  document.getElementById('ayuda').textContent = 'No ingrese RUT, nombres ni datos clínicos. Solo se remite el código y, si selecciona un PDF, su huella SHA-256 al servicio autorizado de Google.';
+  document.getElementById('instruccion').textContent = MODE === 'SIMULACION' ? 'Prueba técnica: utilice exclusivamente el código y PDF ficticios de simulación. No consulte documentos clínicos reales.' : 'Escanee el QR o introduzca el código de verificación. Si dispone del PDF original, puede comprobar también su coincidencia con el respaldo.';
+  document.getElementById('ayuda').textContent = MODE === 'SIMULACION' ? 'No introduzca datos de pacientes ni seleccione PDF clínicos. Solo se remite el código ficticio y, opcionalmente, la huella SHA-256 del PDF ficticio al servicio de pruebas.' : 'No ingrese RUT, nombres ni datos clínicos. Solo se remite el código y, si selecciona un PDF, su huella SHA-256 al servicio autorizado de Google.';
   code.disabled = false;
   file.disabled = !window.isSecureContext || !window.crypto || !crypto.subtle;
   if (file.disabled) document.getElementById('pdf-ayuda').textContent = 'La comparación local del PDF no está disponible en este navegador. Puede consultar el código sin comparar el archivo.';
