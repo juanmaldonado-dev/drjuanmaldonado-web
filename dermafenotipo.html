@@ -12,6 +12,7 @@
 <style>[hidden]{display:none!important}button,input{font:inherit}button{border:0;cursor:pointer;margin:14px 0}button:disabled{opacity:.6}fieldset{min-width:0;margin:24px 0;border:1px solid #ded9cc;border-radius:10px;background:white;padding:16px}legend{font-weight:600}label{display:block;padding:10px 0}input{accent-color:#141a35}#otp{display:block;width:100%;padding:12px;letter-spacing:.24em}#progress{position:sticky;top:0;background:#141a35;color:white;padding:9px 16px;border-radius:6px}#feedback{color:#882b21}</style>
 <script>
 (()=>{
+window.addEventListener('hashchange',()=>location.reload());
 const $=id=>document.getElementById(id), api='https://script.google.com/macros/s/AKfycbwcAlZ_njk0HQdKVS5d76ekxlvYiP3uUr45RoRnDQPsH6PHEx_-vudz-y2GTcC-6zGO/exec';
 let pass=location.hash.slice(1).match(/^p=([a-f0-9]{64})$/)?.[1],session='',busy=false;
 if(!pass&&location.hash!=='#diagnostico'&&!location.hash.startsWith('#p='))return;
