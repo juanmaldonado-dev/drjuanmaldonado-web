@@ -28,8 +28,9 @@ if(busy)return;busy=true;btn.disabled=true;const text=btn.textContent;btn.textCo
 try{await work()}catch{$('feedback').textContent=msg;if(!session)$('fallback').hidden=false}
 finally{busy=false;btn.disabled=false;btn.textContent=text}}
 $('request').onclick=()=>act($('request'),async()=>{await call('request',{pass});$('verify').hidden=false;$('notice').textContent='Revisa tu correo. El código dura 10 minutos.';$('otp').focus()},'No se confirmó el envío. Revisa tu correo y espera un minuto antes de reintentar.');
-$('verify').onsubmit=e=>{e.preventDefault();act($('verify').querySelector('button'),async()=>{
-const v=await call('verify',{pass,code:$('otp').value.trim()});session=v.session;pass='';$('otp').value='';$('fallback').remove();history.replaceState(null,'',location.pathname);
+$('start').hidden=true;
+async function openPass(){try{
+const v=await call('open',{pass});session=v.session;pass='';$('otp').value='';$('fallback').remove();history.replaceState(null,'',location.pathname);
 $('notice').textContent='';$('start').hidden=true;$('survey').hidden=false;
 const qs=v.questions;
 qs.forEach((q,i)=>{const box=document.createElement('fieldset'),leg=document.createElement('legend');leg.textContent=(i+1)+'. '+q.text;box.append(leg);
@@ -39,6 +40,7 @@ $('survey').onsubmit=ev=>{ev.preventDefault();act($('survey').querySelector('but
 const data=new FormData($('survey')),answers=Object.fromEntries(qs.map((q,i)=>[q.id,data.get('q'+i)]));
 const result=await call('submit',{session,answers,consent:$('accept').checked});session='';$('survey').remove();$('notice').textContent='Evaluación registrada. Perfil orientativo: '+result.code+'. '+(result.review?'Requiere revisión médica. ':'')+'El envío por correo se procesa por separado.';scrollTo(0,0)
 },'No pudimos confirmar el registro. Revisa tu correo antes de volver a enviar y contacta al médico si tienes dudas.')};
-},'No se pudo verificar el acceso. Comprueba el código y su vigencia.')};
+ }catch{$('feedback').textContent='El enlace no está disponible. Abre la invitación original.';$('fallback').hidden=false}}
+openPass();
 })();
 </script><footer><a href="/">Volver al inicio</a> · <a href="mailto:dermatologia.maldonado@gmail.com">Contactar al Dr. Juan Maldonado</a></footer></main></body></html>
